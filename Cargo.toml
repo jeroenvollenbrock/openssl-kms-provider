@@ -1,0 +1,41 @@
+[package]
+name = "kms-provider"
+version = "1.0.0"
+authors = ["Jeroen Vollenbrock <jeroen@vollenbrock.nl>"]
+edition = "2021"
+license = "LGPL-3.0-or-later"
+description = "OpenSSL 3 provider for AWS KMS cryptographic operations"
+repository = "https://github.com/jeroenvollenbrock/openssl-kms-provider"
+readme = "README.md"
+keywords = ["openssl", "kms", "aws", "cryptography", "provider"]
+categories = ["cryptography", "api-bindings"]
+
+[workspace]
+members = [
+    "openssl-provider-helpers",
+]
+
+[lib]
+name = "kms_provider"
+crate-type = ["cdylib"]
+
+[dependencies]
+libc = "0.2"
+lazy_static = "1.4"
+log = "0.4"
+env_logger = "0.11"
+tokio = { version = "1", features = ["rt", "rt-multi-thread"] }
+aws-config = "1.0"
+aws-sdk-kms = "1.0"
+aws-types = "1.0"
+openssl-provider-helpers = { path = "./openssl-provider-helpers" }
+hex = "0.4"
+
+[features]
+default = []
+# Enable mock KMS backend for testing without AWS credentials
+mock = []
+
+[build-dependencies]
+cc = "1.0"
+pkg-config = "0.3"

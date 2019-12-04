@@ -1,0 +1,15 @@
+# Config version to be included in existing openssl Config
+# This file can be placed in the openssl.d folder of your OPENSSLDIR
+# e.g. /etc/pki/tls/openssl.d/openssl-kms.cnf
+# It will amend your config to load the AWS KMS Provider
+
+[node_init] 
+providers = provider_sect
+
+[provider_sect]
+aws-kms = aws_kms_sect
+
+[aws_kms_sect]
+#Should be placed in MODULESDIR, e.g. "/usr/lib64/ossl-modules/libkms_provider.so"
+module = libkms_provider.so
+activate = 1

@@ -1,0 +1,17 @@
+[package]
+name = "openssl-provider-helpers"
+version = "1.0.0"
+authors = ["Jeroen Vollenbrock <jeroen@vollenbrock.nl>", "James Bottomley <James.Bottomley@HansenPartnership.com>"]
+edition = "2021"
+license = "MIT"
+build = "build.rs"
+
+[dependencies]
+
+[build-dependencies]
+cc = "1.0"
+pkg-config = "0.3"
+
+[lib]
+name = "openssl_provider_helpers"
+path = "src/lib.rs"

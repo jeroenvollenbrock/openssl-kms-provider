@@ -1,0 +1,57 @@
+# Standalone version to be included in existing openssl Config
+# This file can be placed in the openssl.d folder of your OPENSSLDIR
+# e.g. /etc/pki/tls/openssl.d/openssl-kms.cnf
+# It will amend your config to load the AWS KMS Provider
+
+openssl_conf = openssl_init
+nodejs_conf = node_init
+
+[openssl_init]
+providers = provider_sect
+
+[node_init]
+providers = provider_sect
+
+[provider_sect]
+default = default_sect
+aws-kms = aws_kms_sect
+
+[aws_kms_sect]
+# Path to the KMS provider library
+# Adjust this path based on your build location
+module = libkms_provider.so
+activate = 1
+
+[default_sect]
+# Keep the default provider active for standard crypto operations
+activate = 1
+
+[ req ]
+default_bits            = 1024
+default_keyfile         = privkey.pem
+distinguished_name      = req_distinguished_name
+x509_extensions = v3_ca # The extentions to add to the self signed cert
+
+[ req_distinguished_name ]
+countryName                     = Country Name (2 letter code)
+countryName_default             = US
+countryName_min                 = 2
+countryName_max                 = 2
+
+stateOrProvinceName             = State or Province Name (full name)
+stateOrProvinceName_default     = Some-State
+
+localityName                    = Locality Name (eg, city)
+
+0.organizationName              = Organization Name (eg, company)
+0.organizationName_default      = ACME Inc.
+
+organizationalUnitName          = Organizational Unit Name (eg, section)
+
+commonName                      = Common Name (e.g. server FQDN or YOUR name)
+commonName_max                  = 64
+
+[ v3_ca ]
+subjectKeyIdentifier=hash
+authorityKeyIdentifier=keyid:always,issuer:always
+basicConstraints = CA:true

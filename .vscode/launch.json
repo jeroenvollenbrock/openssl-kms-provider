@@ -1,0 +1,47 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug unit tests in library 'kms_common'",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "test",
+                    "--package=kms-common"
+                ]
+            }
+        },
+        {
+            "name": "Debug unit tests in library 'provider_helpers'",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "test",
+                    "--package=provider-helpers"
+                ]
+            }
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "Debug openssl command: Encrypt with KMS key",
+            "program": "/opt/homebrew/bin/openssl",
+            "args": ["pkeyutl", "-encrypt", "-pubin", "-inkey", "aws-kms:436d0361-2b7a-41a2-9978-bf6e5a3a2a81",
+    "-in", "${workspaceRoot}/examples/kms-provider/decrypt/test-plaintext.txt",
+    "-out", "${workspaceRoot}/examples/kms-provider/decrypt/test-encrypted.txt"],
+            "cwd": "${workspaceRoot}/target/debug/",
+            "sourceLanguages": ["rust"],
+            "env": {
+                "RUST_LOG": "trace",
+                "OPENSSL_PROVIDER_KMS_LOG": "trace",
+                "OPENSSL_CONF": "${workspaceRoot}/assets/output/openssl-kms-standalone.cnf",
+                "OPENSSL_MODULES": "${workspaceRoot}/target/debug/"
+            }
+        }
+    ]
+}

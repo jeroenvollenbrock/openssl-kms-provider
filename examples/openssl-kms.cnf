@@ -1,0 +1,20 @@
+openssl_conf = openssl_init
+nodejs_conf = node_init
+
+[openssl_init]
+providers = provider_sect
+
+[node_init]
+providers = provider_sect
+
+[provider_sect]
+default = default_sect
+aws-kms = aws_kms_sect
+
+[aws_kms_sect]
+module = libkms_provider.${ENV::OSSL_OS_LIB_EXT}
+activate = 1
+
+[default_sect]
+# Keep the default provider active for standard crypto operations
+activate = 1
